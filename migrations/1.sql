@@ -1,0 +1,11 @@
+
+CREATE TABLE urls (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  original_url TEXT NOT NULL,
+  short_code TEXT NOT NULL UNIQUE,
+  clicks INTEGER DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_urls_short_code ON urls(short_code);
